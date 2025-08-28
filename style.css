@@ -1,0 +1,107 @@
+:root {
+  --bg-color: #f9fafc;
+  --text-color: #1c1c1e;
+  --accent-color: #007aff;
+  --success-color: #28a745;
+  --error-color: #dc3545;
+  --panel-color: #ffffff;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  --staff-width: 95vw;
+  --staff-height: clamp(320px, 60vh, 680px);
+  --note-max-width: 80%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: clamp(24px, 3vw, 42px);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+}
+
+#staff {
+  width: var(--staff-width);
+  max-width: 1200px;
+  height: var(--staff-height);
+  background-color: var(--panel-color);
+  position: relative;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+#note img {
+  max-height: calc(var(--staff-height) * 0.8);
+  max-width: var(--note-max-width);
+  object-fit: contain;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#options {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+button {
+  padding: 1rem 2.5rem;
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 100;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  background-color: #005ecb;
+  transform: translateY(-3px);
+
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#feedback {
+  font-size: clamp(18px, 2.5vw, 32px);
+  font-weight: 300;
+  height: 2em;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+#score {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+
